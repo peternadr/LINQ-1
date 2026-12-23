@@ -75,21 +75,33 @@ namespace LINQ01
             #region Question 07
             //7. Print each product's name along with its position (1-based) 
             //in the list. Expected format: 1.Chai, 2.Chang, etc.
-            var productNamesWithPosition = Source.ProductList.Select((p, index) => new { Position = index + 1, Name = p.ProductName });
-            foreach (var item in productNamesWithPosition)
-            {
-                Console.WriteLine(item);
-            }
+            //var productNamesWithPosition = Source.ProductList.Select((p, index) => new { Position = index + 1, Name = p.ProductName });
+            //foreach (var item in productNamesWithPosition)
+            //{
+            //    Console.WriteLine(item);
+            //}
 
             #endregion
 
             #region Question 08
             //8. Sort ProductList by Category ascending, then within each 
             //category, sort by UnitPrice descending. 
-            var sortedProducts = Source.ProductList
-                .OrderBy(p => p.Category)
-                .ThenByDescending(p => p.UnitPrice);
-            foreach (var item in sortedProducts)
+            //var sortedProducts = Source.ProductList
+            //    .OrderBy(p => p.Category)
+            //    .ThenByDescending(p => p.UnitPrice);
+            //foreach (var item in sortedProducts)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Question 09
+            //9. Get all products from the "Beverages" category, sorted by 
+            //UnitsInStock descending. Print name and stock. 
+            var beveragesInStock = Source.ProductList
+                .Where(p => p.Category == "Beverages")
+                .OrderByDescending(p => p.UnitsInStock);
+            foreach (var item in beveragesInStock)
             {
                 Console.WriteLine(item);
             }
