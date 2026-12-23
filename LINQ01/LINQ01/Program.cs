@@ -1,5 +1,7 @@
 ﻿using LINQ01.DataSource;
 using LINQ01.Models;
+using System.Drawing;
+using System.Xml.Linq;
 namespace LINQ01
 {
     internal class Program
@@ -9,7 +11,7 @@ namespace LINQ01
             #region Question 01
             //1. Get all products from the "Seafood" category. Print each 
             //product's name and price.
-            var seafoodProducts = Source.ProductList.Where(p => p.Category == "Seafood");
+            //var seafoodProducts = Source.ProductList.Where(p => p.Category == "Seafood");
             //foreach (var product in seafoodProducts)
             //{
             //    Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
@@ -48,11 +50,26 @@ namespace LINQ01
             #region Question 05
             //5. Get all products that are in stock (UnitsInStock > 0) and 
             //belong to the "Condiments" category.
-            var condimentsInStock = Source.ProductList.Where(p => p.UnitsInStock > 0 && p.Category == "Condiments");
-            foreach (var item in condimentsInStock)
+            //var condimentsInStock = Source.ProductList.Where(p => p.UnitsInStock > 0 && p.Category == "Condiments");
+            //foreach (var item in condimentsInStock)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Question 06
+            //6. Create a new anonymous type with three properties: 
+            //● Name → the product name
+            //● Price → the unit price
+            //● StockStatus → a string: "Available" if UnitsInStock > 0, 
+            //otherwise "Out of Stock"
+            //● Print the result.
+            var productInfo = Source.ProductList.Select(p => new
             {
-                Console.WriteLine(item);
-            }
+                Name = p.ProductName,
+                Price = p.UnitPrice,
+                StockStatus = p.UnitsInStock > 0 ? "Available" : "Out of Stock"
+            });
             #endregion
         }
     }
