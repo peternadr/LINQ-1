@@ -1,6 +1,7 @@
 ﻿using LINQ01.DataSource;
 using LINQ01.Models;
 using System.Drawing;
+using System.Numerics;
 using System.Xml.Linq;
 namespace LINQ01
 {
@@ -98,10 +99,28 @@ namespace LINQ01
             #region Question 09
             //9. Get all products from the "Beverages" category, sorted by 
             //UnitsInStock descending. Print name and stock. 
-            var beveragesInStock = Source.ProductList
-                .Where(p => p.Category == "Beverages")
-                .OrderByDescending(p => p.UnitsInStock);
-            foreach (var item in beveragesInStock)
+            //var beveragesInStock = Source.ProductList
+            //    .Where(p => p.Category == "Beverages")
+            //    .OrderByDescending(p => p.UnitsInStock);
+            //foreach (var item in beveragesInStock)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Question 10
+            //10. Using QUERY SYNTAX with a compound from clause, list 
+            //all orders placed in 1997 or later showing CustomerID and
+            //OrderDate.
+            var result = from customer in Source.CustomerList
+                         from order in customer.Orders
+                         where order.OrderDate.Year >= 1997
+                         select new
+                         {
+                             customer.CustomerID,
+                             order.OrderDate
+                         };
+            foreach (var item in result)
             {
                 Console.WriteLine(item);
             }
