@@ -82,6 +82,18 @@ namespace LINQ01
             }
 
             #endregion
+
+            #region Question 08
+            //8. Sort ProductList by Category ascending, then within each 
+            //category, sort by UnitPrice descending. 
+            var sortedProducts = Source.ProductList
+                .OrderBy(p => p.Category)
+                .ThenByDescending(p => p.UnitPrice);
+            foreach (var item in sortedProducts)
+            {
+                Console.WriteLine(item);
+            }
+            #endregion
         }
     }
 }
