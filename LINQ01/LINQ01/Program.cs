@@ -29,8 +29,17 @@ namespace LINQ01
             #region Question 03
             //3. Sort all products by UnitPrice (ascending). Print each 
             //product's name and price. 
-            var SortedProducts = Source.ProductList.OrderBy(p=> p.UnitPrice);
-            foreach (var product in SortedProducts)
+            //var SortedProducts = Source.ProductList.OrderBy(p=> p.UnitPrice);
+            //foreach (var product in SortedProducts)
+            //{
+            //    Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
+            //}
+            #endregion
+
+            #region Question 04
+            //4. Get all products where UnitPrice is between 10 and 30 
+            var productsInRange = Source.ProductList.Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
+            foreach (var product in productsInRange)
             {
                 Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
             }
