@@ -128,16 +128,33 @@ namespace LINQ01
 
             #region Question 11
             //11. Show position number alongside ProductName 
+            //var result =
+            //    from product in Source.ProductList.Select((p, index) => new
+            //    {
+            //        Position = index + 1,
+            //        ProductName = p.ProductName
+            //    })
+            //    select product;
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Question 12
+            //12. Sort first by-word length and then by a 
+            //case -insensitive sort of the words in an array. 
+            //String[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+
             var result =
-                from product in Source.ProductList.Select((p, index) => new
-                {
-                    Position = index + 1,
-                    ProductName = p.ProductName
-                })
-                select product;
-            foreach (var item in result)
+                from word in Arr
+                orderby word.Length, word.ToLower()
+                select word;
+
+            foreach (var word in result)
             {
-                Console.WriteLine(item);
+                Console.WriteLine(word);
             }
             #endregion
         }
