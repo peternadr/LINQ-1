@@ -19,10 +19,20 @@ namespace LINQ01
             #region Question 02
             //2. Get a list of only the product names from ProductList. Print 
             //each name. 
-            var productNames = Source.ProductList.Select(p => p.ProductName);
-            foreach (var name in productNames)
+            //var productNames = Source.ProductList.Select(p => p.ProductName);
+            //foreach (var name in productNames)
+            //{
+            //    Console.WriteLine(name);
+            //}
+            #endregion
+
+            #region Question 03
+            //3. Sort all products by UnitPrice (ascending). Print each 
+            //product's name and price. 
+            var SortedProducts = Source.ProductList.OrderBy(p=> p.UnitPrice);
+            foreach (var product in SortedProducts)
             {
-                Console.WriteLine(name);
+                Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
             }
             #endregion
         }
