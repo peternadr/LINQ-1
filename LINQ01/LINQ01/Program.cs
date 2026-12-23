@@ -38,10 +38,20 @@ namespace LINQ01
 
             #region Question 04
             //4. Get all products where UnitPrice is between 10 and 30 
-            var productsInRange = Source.ProductList.Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
-            foreach (var product in productsInRange)
+            //var productsInRange = Source.ProductList.Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
+            //foreach (var product in productsInRange)
+            //{
+            //    Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
+            //}
+            #endregion
+
+            #region Question 05
+            //5. Get all products that are in stock (UnitsInStock > 0) and 
+            //belong to the "Condiments" category.
+            var condimentsInStock = Source.ProductList.Where(p => p.UnitsInStock > 0 && p.Category == "Condiments");
+            foreach (var item in condimentsInStock)
             {
-                Console.WriteLine($"Product: {product.ProductName}, Price: {product.UnitPrice}");
+                Console.WriteLine(item);
             }
             #endregion
         }
