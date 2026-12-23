@@ -112,14 +112,29 @@ namespace LINQ01
             //10. Using QUERY SYNTAX with a compound from clause, list 
             //all orders placed in 1997 or later showing CustomerID and
             //OrderDate.
-            var result = from customer in Source.CustomerList
-                         from order in customer.Orders
-                         where order.OrderDate.Year >= 1997
-                         select new
-                         {
-                             customer.CustomerID,
-                             order.OrderDate
-                         };
+            //var result = from customer in Source.CustomerList
+            //             from order in customer.Orders
+            //             where order.OrderDate.Year >= 1997
+            //             select new
+            //             {
+            //                 customer.CustomerID,
+            //                 order.OrderDate
+            //             };
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Question 11
+            //11. Show position number alongside ProductName 
+            var result =
+                from product in Source.ProductList.Select((p, index) => new
+                {
+                    Position = index + 1,
+                    ProductName = p.ProductName
+                })
+                select product;
             foreach (var item in result)
             {
                 Console.WriteLine(item);
