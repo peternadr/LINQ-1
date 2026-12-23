@@ -1,8 +1,10 @@
 ﻿using LINQ01.DataSource;
 using LINQ01.Models;
+using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Numerics;
 using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace LINQ01
 {
     internal class Program
@@ -143,19 +145,34 @@ namespace LINQ01
 
             #region Question 12
             //12. Sort first by-word length and then by a 
-            //case -insensitive sort of the words in an array. 
-            //String[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            //case -insensitive sort of the words in an array.
             string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
 
+            //var result =
+            //    from word in Arr
+            //    orderby word.Length, word.ToLower()
+            //    select word;
+
+            //foreach (var word in result)
+            //{
+            //    Console.WriteLine(word);
+            //}
+            #endregion
+
+            #region Question 13
+            //13. Create a list of all digits in the array whose second 
+            //letter is 'i' that is reversed from the order in the
+            //original array.
             var result =
-                from word in Arr
-                orderby word.Length, word.ToLower()
-                select word;
+                        (from word in Arr
+                         where word.Length > 1 && word[1] == 'i'
+                         select word).Reverse();
 
             foreach (var word in result)
             {
                 Console.WriteLine(word);
             }
+
             #endregion
         }
     }
